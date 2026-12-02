@@ -1,0 +1,20 @@
+class Solution {
+public:
+    set<vector<int>> res;
+    void backtrack(vector<int>& nums, int i, vector<int> subset) {
+        if (i == nums.size()) {
+            res.insert(subset);
+            return;
+        }
+
+        subset.push_back(nums[i]);
+        backtrack(nums, i + 1, subset);
+        subset.pop_back();
+        backtrack(nums, i + 1, subset);
+    }
+    vector<vector<int>> subsetsWithDup(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        backtrack(nums, 0, {});
+        return vector<vector<int>>(res.begin(), res.end());
+    }
+};
